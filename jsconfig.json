@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    "target": "ESNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "checkJs": false,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@common/*": ["./.foundry-src/common/*"],
+      "@client/*": ["./.foundry-src/client/*"]
+    }
+  },
+  "include": [
+    "scripts/**/*.mjs",
+    ".foundry-src/common/primitives/global.d.mts",
+    ".foundry-src/client/global.d.mts"
+  ],
+  "exclude": ["node_modules", "packs"]
+}

@@ -1,0 +1,11 @@
+{
+  "tiposNota": {
+    "sala": { "icono": "icons/svg/book.svg", "color": "#c8a050" }
+  },
+  "anillo": {
+    "enabled": true,
+    "colors": { "ring": "#000000", "background": null },
+    "effects": 1,
+    "subject": { "scale": 1, "texture": null }
+  }
+}

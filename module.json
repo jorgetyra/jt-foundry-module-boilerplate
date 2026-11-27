@@ -1,0 +1,31 @@
+{
+  "id": "__MODULE_ID__",
+  "title": "__MODULE_TITLE__",
+  "description": "__DESCRIPCION__",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "__AUTOR__"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "relationships": {},
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/modulo.css"],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/es.json"
+    }
+  ],
+  "packs": []
+}

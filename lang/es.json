@@ -1,0 +1,7 @@
+{
+  "__PREFIJO__": {
+    "Avisos": {
+      "SistemaIncorrecto": "__MODULE_TITLE__ necesita el sistema __SISTEMA__."
+    }
+  }
+}

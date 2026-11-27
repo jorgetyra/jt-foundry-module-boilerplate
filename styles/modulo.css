@@ -1,0 +1,18 @@
+/*
+ * Estilos de __MODULE_TITLE__. Todas las reglas van bajo la clase .__CSS__ o usan clases con el prefijo
+ * .__CSS__- (contenido de los diarios), para no afectar a Foundry ni a otros módulos.
+ * La guía está en docs/estilo.md (skill definir-estilo).
+ */
+:root {
+  --__CSS__-acento: inherit;
+  --__CSS__-texto: inherit;
+  --__CSS__-fondo-caja: transparent;
+}
+
+/* Componentes de los diarios (sin decoración hasta definir el estilo) */
+.__CSS__-leer,
+.__CSS__-tesoro,
+.__CSS__-gm,
+.__CSS__-variante {
+  margin: 0.5em 0;
+}

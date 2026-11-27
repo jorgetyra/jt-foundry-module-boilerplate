@@ -1,0 +1,36 @@
+{
+  "name": "foundry-module-boilerplate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Boilerplate de módulos de Foundry VTT v13 con herramientas, skills y documentación para Claude Code.",
+  "type": "module",
+  "scripts": {
+    "init": "node tools/init.mjs",
+    "link": "node tools/link.mjs",
+    "unlink": "node tools/link.mjs --remove",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:json": "node tools/check-json.mjs",
+    "packs:build": "node tools/packs.mjs build",
+    "packs:extract": "node tools/packs.mjs extract",
+    "verify": "npm run lint && npm run format:check && npm run check:json",
+    "id": "node tools/nuevo-id.mjs",
+    "escena": "node tools/mapas/escena.mjs",
+    "vista": "python tools/mapas/vista.py",
+    "cobertura": "node tools/cobertura.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "js-yaml": "^5.5.0",
+    "prettier": "^3.10.1"
+  },
+  "referencias": []
+}

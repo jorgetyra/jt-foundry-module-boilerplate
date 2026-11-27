@@ -1,0 +1,13 @@
+node_modules/
+packs/
+build/
+src/packs/
+.foundry-src/
+.*-src/
+referencia/
+fuentes/
+package-lock.json
+*.md
+# capa:aventura
+__MATERIAL__/
+# /capa:aventura

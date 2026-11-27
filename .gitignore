@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Compendios compilados (LevelDB): se generan con `npm run packs:build`
+/packs/
+
+# Documentos Adventure ensamblados antes de compilar
+build/
+
+# Enlaces de desarrollo (tools/link.mjs): Foundry, sistema de juego y referencia de reglas
+.foundry-src
+.*-src
+referencia/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
+# capa:aventura
+
+# Material original con copyright (PDF, mapas, texto extraído): solo local
+__MATERIAL__/
+
+# Imágenes extraídas del PDF original (copyright): se regeneran con tools/extraer_recursos.py
+assets/aventura/
+
+# Mapas originales (.dd2vtt, imágenes) y escenas exportadas de Foundry: pesan mucho; las escenas usan copias en assets/
+fuentes/mapas/
+# /capa:aventura

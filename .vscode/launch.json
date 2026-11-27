@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Foundry (Edge) - lanzar",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:30000/game",
+      "webRoot": "${workspaceFolder}",
+      "pathMapping": {
+        "/modules/__MODULE_ID__/": "${workspaceFolder}/"
+      }
+    },
+    {
+      "name": "Foundry (Chrome) - lanzar",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:30000/game",
+      "webRoot": "${workspaceFolder}",
+      "pathMapping": {
+        "/modules/__MODULE_ID__/": "${workspaceFolder}/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run -s lint)",
+      "Bash(npm run format:check)",
+      "Bash(npm run -s format:check)",
+      "Bash(npm run check:json)",
+      "Bash(npm run -s check:json)",
+      "Bash(npm run verify)",
+      "Bash(npm run -s verify)",
+      "Bash(npm audit)",
+      "Bash(npm audit --omit=optional)",
+      "Bash(npm query:*)",
+      "Bash(npm ls:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git blame:*)",
+      "Bash(npm run -s id:*)",
+      "Bash(npm run -s escena:*)",
+      "Bash(npm run -s vista:*)",
+      "Bash(python tools/extraer_texto_pdf.py:*)",
+      "Bash(python tools/mapas/detectar_muros.py:*)",
+      "Bash(python tools/mapas/vista.py:*)",
+      "mcp__claude_ai_Notion__notion-fetch",
+      "mcp__claude_ai_Notion__notion-search",
+      "mcp__claude_ai_Notion__notion-query-data-sources",
+      "mcp__claude_ai_Notion__notion-get-file-download-urls"
+    ],
+    "deny": [
+      "Edit(./.foundry-src/**)",
+      "Write(./.foundry-src/**)",
+      "Edit(./.*-src/**)",
+      "Write(./.*-src/**)",
+      "Edit(./referencia/**)",
+      "Write(./referencia/**)"
+    ]
+  }
+}
