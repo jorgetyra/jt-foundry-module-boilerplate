@@ -29,28 +29,58 @@ Dungeondraft → módulo de Foundry con escenas, diarios, criaturas, objetos y t
 | --- | --- |
 | Node.js LTS (`C:\Program Files\nodejs`) | Herramientas, lint, compilación de compendios |
 | Python 3 + `pip install -r tools/requirements.txt` | Texto e imágenes de PDF, detección de muros, capturas de revisión |
-| Foundry VTT v13 (datos en `%LOCALAPPDATA%\FoundryVTT`) | Probar el módulo (enlazado con junction) |
+| Foundry VTT (base: v13; datos en `%LOCALAPPDATA%\FoundryVTT`) | Probar el módulo (enlazado con junction). Otra versión: se adaptan los MDs al crear el proyecto |
 | Claude Code con el conector de **Notion** | Leer la aventura escrita en Notion |
 | Dungeondraft (opcional) | Exportar mapas en formato Universal VTT (`.dd2vtt`) |
 | `ModulosCustom/_referencia/` | Manuales de reglas divididos en apartados (fuera de git, compartidos) |
 
 ## Crear un proyecto
 
+### Guía paso a paso (recomendada, con Claude)
+
+1. **Prepara el material.** Ten a mano lo que vaya a usar el módulo:
+   - el texto, en Notion o en PDF;
+   - los mapas, como `.dd2vtt` de Dungeondraft o como imágenes;
+   - el manual de reglas, si el sistema aún no está en `ModulosCustom/_referencia/`.
+2. **Abre Claude Code en la carpeta del boilerplate** y, la primera vez, ejecuta `npm install`.
+3. **Escribe `/nuevo-proyecto`.** Claude sigue este orden:
+   1. **Plataforma, lo primero.** Lista lo instalado (`npm run -s plataforma -- --instalado`) y te pregunta la
+      versión de Foundry y el sistema.
+      - La base es **v13**. Con otra versión se adaptan los MDs en ese momento, y lo explica la skill
+        («Otra versión de Foundry»).
+      - Elegir `shadowdark` activa su capa.
+   2. **Datos del módulo**: carpeta de destino, ID y título, capa `aventura`, idiomas y mundo de pruebas.
+      - Con la capa `aventura` pregunta también la carpeta del material original, el compendio y los derechos.
+      - Te enseña el prefijo i18n y la clase CSS calculados, por si quieres cambiarlos.
+   3. **Crea el proyecto con `init`** (no toca el boilerplate).
+   4. **Con tu OK**, ejecuta `npm install`, `npm run link`, `npm run -s plataforma` y `npm run verify`.
+   5. **Si el sistema no es Shadowdark**, rellena `docs/sistema.md` con el modelo de datos sacado de
+      `.<sistema>-src/` y te ofrece procesar el manual con `/procesar-manual`.
+   6. No hace el primer commit sin preguntarte.
+4. **Abre la carpeta nueva en VS Code** y empieza una sesión de Claude Code allí.
+   - Cada sesión empieza comprobando la plataforma (regla 0 de su `CLAUDE.md`).
+   - Si algo no coincide con lo instalado, te pregunta antes de seguir.
+5. **Primeros pasos en el proyecto**:
+   - `/definir-estilo` para el aspecto del módulo.
+   - Con la capa aventura, `/migrar-aventura`, que dirige el resto: importa Notion, prepara el plan, crea las
+     escenas con revisión por capturas, los diarios, las criaturas y las ayudas.
+   - Copia el material original a la carpeta indicada.
+
+### A mano, sin Claude
+
 Desde la carpeta del boilerplate:
 
 ```bash
-npm install                       # una vez, en el boilerplate
-npm run init -- "../La Cripta"    # pregunta lo que falte
+npm install                            # una vez, en el boilerplate
+npm run -s plataforma -- --instalado   # versión de Foundry y sistemas instalados
+npm run init -- "../La Cripta"         # pregunta lo que falte
 ```
 
 Sin preguntas (es lo que usa Claude):
 
 ```bash
-npm run init -- "../La Cripta" --id jt-la-cripta --titulo "JT - La Cripta" --capas shadowdark,aventura \
-  --idiomas es --mundo shadodark-test --material "Material original" --pack la-cripta --copyright "© 2024 …"
+npm run init -- "../La Cripta" --id jt-la-cripta --titulo "JT - La Cripta" --foundry 13   --capas shadowdark,aventura --idiomas es --mundo shadodark-test --material "Material original"   --pack la-cripta --copyright "© 2024 …"
 ```
-
-O abre Claude Code en el boilerplate y escribe `/nuevo-proyecto`: te pregunta los datos y lo hace todo.
 
 | Opción | Valor por defecto | Notas |
 | --- | --- | --- |
@@ -61,7 +91,8 @@ O abre Claude Code en el boilerplate y escribe `/nuevo-proyecto`: te pregunta lo
 | `--prefijo` | iniciales del ID (`jt-la-cripta-roja` → `JTCR`) | prefijo de las claves i18n |
 | `--css` | el prefijo en minúsculas | clase CSS raíz |
 | `--capas` | ninguna | `shadowdark`, `aventura` (separadas por comas) |
-| `--sistema` | ninguno | ID del sistema; `shadowdark` lo fija solo |
+| `--foundry` | 13 | versión (generación) de Foundry; los MDs están escritos para v13 y con otra hay que adaptarlos |
+| `--sistema` | ninguno | ID del sistema; `shadowdark` lo fija solo. Lo instalado: `npm run -s plataforma -- --instalado` |
 | `--idiomas` | `es` | `es` o `es,en` |
 | `--mundo` | (sin definir) | mundo de pruebas de Foundry |
 | `--material`, `--pack`, `--copyright` | | solo con la capa aventura |
@@ -75,6 +106,7 @@ cd "../La Cripta"
 npm install
 pip install -r tools/requirements.txt   # si no lo tienes ya
 npm run link        # junction en Data/modules, .foundry-src, .<sistema>-src y referencia/<nombre>
+npm run -s plataforma   # module.json frente a lo instalado: debe decir «Coincide con lo instalado»
 npm run verify
 git add -A && git commit -m "Estructura inicial desde foundry-module-boilerplate"
 ```
@@ -84,8 +116,8 @@ git add -A && git commit -m "Estructura inicial desde foundry-module-boilerplate
 | Capa | Qué añade |
 | --- | --- |
 | **núcleo** (siempre) | Herramientas, ESLint, Prettier, VS Code, `CLAUDE.md`, docs de Foundry, decisiones, estilo, integraciones y mejoras para el boilerplate; skills de verificación, depuración, seguridad, i18n, preferencias, manuales y estilo; agente revisor |
-| **sistema** (`--sistema <id>`) | Relación con el sistema en `module.json`, aviso si el mundo usa otro sistema, enlace `.<id>-src` |
-| **shadowdark** | Implica el sistema `shadowdark`. `docs/shadowdark.md` (modelo de datos y conversión), skill `convertir-criatura`, global `shadowdark` en ESLint, términos de reglas en el glosario y la referencia `shadowdark` en `package.json` |
+| **sistema** (`--sistema <id>`) | Relación con el sistema en `module.json` (con la versión instalada en `compatibility.verified`), aviso si el mundo usa otro sistema, enlace `.<id>-src` y, si no es Shadowdark, `docs/sistema.md` (modelo de datos que Claude saca de `.<id>-src`) |
+| **shadowdark** | Implica el sistema `shadowdark`. `docs/shadowdark.md` (modelo de datos y conversión), skill `convertir-criatura`, global `shadowdark` en ESLint, términos de reglas en el glosario, la referencia `shadowdark` en `package.json` y `tools/hoja_tokens.py` (tokens de terceros para criaturas genéricas, en `assets/tokens/` fuera de git) |
 | **aventura** | El migrador: `docs/aventura.md`, `docs/glosario.md`, `docs/progreso.md`, skills `migrar-aventura`, `importar-notion`, `crear-escena`, `crear-sala` y `traducir`, `tools/mapas/`, `tools/extraer_recursos.py`, compendio `Adventure` con sus carpetas raíz, `fuentes/` y carpeta del material original fuera de git |
 | **en** (`--idiomas es,en`) | `lang/en.json` además de `lang/es.json` (por defecto, solo español: `es.json` sirve también para «en») |
 
@@ -101,10 +133,10 @@ lang/es.json              textos de la interfaz
 src/packs/<pack>/         fuente YAML de los compendios (un fichero por documento)
 assets/                   imágenes propias (assets/escenas/: fondos de escena)
 docs/                     foundry-v13, decisiones, estilo, futuras-integraciones, para-el-boilerplate
-                          (+ aventura, glosario, progreso, shadowdark según las capas)
+                          (+ aventura, glosario, progreso, shadowdark o sistema según las capas)
 fuentes/notion/           copia de Notion (capa aventura; versionada)
 fuentes/mapas/            .dd2vtt, imágenes, escenas exportadas (fuera de git)
-tools/                    link, packs, check-json, nuevo-id, extraer_texto_pdf.py, requirements.txt
+tools/                    link, plataforma, packs, check-json, nuevo-id, extraer_texto_pdf.py, requirements.txt
 tools/mapas/              escena.mjs, dd2vtt.mjs, lib.mjs, detectar_muros.py, vista.py (capa aventura)
 .claude/                  settings.json (permisos), skills/, agents/
 referencia/<nombre>/      enlaces a ../_referencia/<nombre> (fuera de git)
@@ -140,7 +172,9 @@ referencia/<nombre>/      enlaces a ../_referencia/<nombre> (fuera de git)
   `tools/mapas/config.json`. Las notas de diarios del GM son invisibles para los jugadores.
 - **Transiciones**: escaleras y portales entre escenas o dentro de una, con regiones `teleportToken` por parejas.
 - **Anillo dinámico** (v13): los actores con retrato propio y sus tokens llevan el anillo de
-  `tools/mapas/config.json` (negro, sin fondo).
+  `tools/mapas/config.json` (negro, sin fondo). El anillo no recorta la imagen, así que `npm run -s tokens` genera
+  junto a cada retrato un `<retrato>-token.webp` circular (recorte por retrato en `config.json → tokens.recortes`,
+  revisión en `build/vistas/tokens.png`) y `escena -- anillos` lo asigna al token.
 
 ### Manuales de referencia
 
@@ -186,6 +220,7 @@ Agente `revisor-js-foundry`: revisión de JS (async, errores, XSS, permisos, API
 | `npm run verify` | `lint` + `format:check` + `check:json` |
 | `npm run check:json` | JSON válido, idiomas (y mismas claves en es/en), claves i18n usadas, rutas del manifiesto y **todas las referencias**: `@UUID` de `lang` y de los compendios, destinos de teletransporte, `documentUuid` de tablas y `entryId`/`pageId`/`actorId` de notas y tokens |
 | `npm run packs:build` / `packs:extract` | YAML ↔ LevelDB (los Adventure se ensamblan desde un fichero por documento y se validan los `_id`) |
+| `npm run -s plataforma [-- --instalado]` | Foundry y sistema de `module.json` frente a lo instalado (regla 0) |
 | `npm run -s id -- 5` | IDs nuevos de Foundry |
 | `npm run link` / `unlink` | Junctions de desarrollo y referencias |
 | `python tools/extraer_texto_pdf.py <pdf> <txt>` | Texto de un PDF con `===== PAGE n =====` |
@@ -193,7 +228,9 @@ Agente `revisor-js-foundry`: revisión de JS (async, errores, XSS, permisos, API
 | `npm run -s escena -- …` | `info`, `nueva`, `dd2vtt`, `muros`, `muro añadir/tipo/borrar`, `token`, `nota [--tipo]`, `transicion`, `anillos`, `mover`, `borrar`, `sincronizar` (aventura) |
 | `npm run -s cobertura [-- --estricto]` | Inventario de `docs/progreso.md` frente al compendio: lo que falta, salas sin nota, escenas sin muros, marcas pendientes (aventura) |
 | `python tools/mapas/detectar_muros.py` | Muros desde una imagen (aventura) |
+| `python tools/hoja_tokens.py "skeleton_*"` | Hoja de contactos de tokens candidatos para criaturas genéricas (shadowdark) |
 | `npm run -s vista -- <clave>` | Captura de revisión (`--zona B2:H9`, `--ids`, `--capas`) (aventura) |
+| `npm run -s tokens [-- --solo <retrato>]` | Tokens circulares para el anillo desde los retratos de los actores, con hoja de revisión `build/vistas/tokens.png` (aventura) |
 
 ## Documentación viva
 
@@ -277,3 +314,14 @@ unas 5.600 líneas de Python que necesitan `uv`; en su lugar, `/verificar` ejecu
 - **2026-11-27** · Notas de mapa: solo «sala» por defecto, otros tipos con aprobación (`tools/mapas/config.json`).
   Transiciones con regiones `teleportToken`. Anillo dinámico negro sin fondo en actores con retrato.
 - **2026-11-27** · Ayudas para jugadores: se proponen y solo se crean las aprobadas; un diario oculto por ayuda.
+- **2026-11-27** · Plataforma primero: `nuevo-proyecto` pregunta antes que nada la versión de Foundry y el sistema
+  (ofreciendo lo instalado) y cada proyecto lo comprueba al empezar (regla 0, `npm run -s plataforma`). Base v13: con
+  otra versión se adaptan los MDs en ese momento. Sistemas sin doc propio: `docs/sistema.md` desde `.<id>-src`.
+- **2026-11-27** · Criaturas genéricas sin imagen (shadowdark): token de la colección de Shadowdark, siempre
+  preguntando antes (con opción «Ninguno»); en `assets/tokens/` fuera de git, sin anillo dinámico.
+- **2026-11-27** · El anillo dinámico no recorta la imagen: `tools/mapas/tokens.py` genera `<retrato>-token.webp`
+  circular (recorte por retrato en `config.json`, revisión con capturas) y `escena -- anillos` solo pone anillo a
+  los actores que lo tienen.
+- **2026-11-27** · Auditoría de instrucciones: las skills adaptadas de superpowers (`verificar-antes-de-terminar`,
+  `depuracion-sistematica`) mantienen sus reglas en tono normal, con el motivo, sin mayúsculas ni listas de
+  excusas; la anidación máxima del código es de 3 niveles también en el revisor.

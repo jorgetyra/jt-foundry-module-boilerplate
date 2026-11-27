@@ -7,14 +7,9 @@ metadata:
 
 # Depuración sistemática
 
-**Principio:** encuentra siempre la causa raíz antes de arreglar. Arreglar el síntoma es fallar.
-
-```
-NINGÚN ARREGLO SIN HABER INVESTIGADO LA CAUSA (FASE 1)
-```
-
-Aplícala sobre todo cuando parezca fácil, cuando haya prisa o cuando ya hayas probado un arreglo que no ha
-funcionado.
+**Principio:** busca la causa antes de arreglar: un arreglo sobre el síntoma suele esconder el fallo o moverlo
+a otro sitio. Si la causa está a la vista en el error (una errata, un nombre mal escrito), léela y arréglala;
+el proceso completo es para lo que no se entiende a la primera y, siempre, cuando un arreglo ya ha fallado.
 
 ## Fase 1: causa raíz
 

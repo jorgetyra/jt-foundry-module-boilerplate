@@ -62,8 +62,10 @@ salas, PNJ y notas contiene. Si falta algo que no puedas deducir, pregúntalo to
 - `npm run -s escena -- token <clave> <clave-actor> <casilla> [--oculto]` según el texto (dónde está cada PNJ o
   monstruo, ocultos si no se ven al entrar). Los actores deben existir (`/convertir-criatura`).
 - **Anillo dinámico** (v13): los actores con retrato propio llevan el anillo de `tools/mapas/config.json →
-  anillo` (por defecto negro, sin fondo) en su token prototipo, y el token lo hereda al colocarlo. Tras crear o
-  cambiar actores, `npm run -s escena -- anillos` lo pone en las fichas y en los tokens ya colocados.
+  anillo` (por defecto negro, sin fondo) en su token prototipo, y el token lo hereda al colocarlo. El anillo no
+  recorta la imagen: antes, `npm run -s tokens` genera los tokens circulares (enseña `build/vistas/tokens.png` y
+  ajusta `tokens.recortes`). Tras crear o cambiar actores, `npm run -s escena -- anillos` pone token y anillo en las
+  fichas y en los tokens ya colocados.
 - Revisión: `npm run -s vista -- <clave> --capas rejilla,muros,tokens` (y `--zona` si hay grupos). Pregunta
   igual; los ajustes por chat se aplican con `mover`, `borrar` o un `token` nuevo, y se vuelve a enseñar.
 

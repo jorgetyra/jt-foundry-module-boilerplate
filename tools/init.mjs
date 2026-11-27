@@ -11,7 +11,9 @@
  *   --autor "Nombre"           Autor (por defecto, Jorge Villalonga)
  *   --prefijo JTMM             Prefijo de las claves i18n (por defecto, las iniciales del ID)
  *   --css jtmm                 Clase CSS raíz (por defecto, el prefijo en minúsculas)
- *   --sistema shadowdark       ID del sistema de juego, o «ninguno»
+ *   --foundry 13               Versión (generación) de Foundry. Por defecto 13: los MDs están escritos para v13; con
+ *                              otra, init avisa y hay que adaptarlos (skill nuevo-proyecto)
+ *   --sistema shadowdark       ID del sistema de juego, o «ninguno» (lo instalado: npm run -s plataforma -- --instalado)
  *   --capas shadowdark,aventura   Capas opcionales (shadowdark implica --sistema shadowdark)
  *   --idiomas es | es,en       Solo español (es.json sirve también para «en») o dos ficheros
  *   --mundo mi-mundo           Mundo de pruebas de Foundry
@@ -25,12 +27,13 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { parseArgs } from "node:util";
 import { nuevoId } from "./nuevo-id.mjs";
+import { sistemasInstalados } from "./plataforma.mjs";
 
 const boilerplate = path.resolve(import.meta.dirname, "..");
 
 /** Ficheros y carpetas que solo existen si la capa está activa. */
 const FICHEROS_DE_CAPA = {
-  shadowdark: ["docs/shadowdark.md", ".claude/skills/convertir-criatura"],
+  shadowdark: ["docs/shadowdark.md", ".claude/skills/convertir-criatura", "tools/hoja_tokens.py"],
   aventura: [
     "docs/aventura.md",
     "docs/glosario.md",
@@ -46,6 +49,8 @@ const FICHEROS_DE_CAPA = {
     "tools/mapas",
   ],
 };
+/** Versión de Foundry para la que están escritos los MDs (docs/foundry-v13.md, CLAUDE.md, revisor). */
+const FOUNDRY_BASE = "13";
 /** Plantillas que sustituyen a los ficheros del mismo nombre de la raíz (los de la raíz describen el boilerplate). */
 const PLANTILLAS = { "tools/plantillas/CLAUDE.md": "CLAUDE.md", "tools/plantillas/README.md": "README.md" };
 /** Ficheros que solo sirven en el boilerplate. */
@@ -73,6 +78,7 @@ const { values, positionals } = parseArgs({
       "autor",
       "prefijo",
       "css",
+      "foundry",
       "sistema",
       "capas",
       "idiomas",
@@ -109,6 +115,8 @@ async function main() {
     if (!cfg.capas.has(capa)) for (const rel of rutas) borrar(destino, rel);
   }
   for (const rel of SOLO_BOILERPLATE) borrar(destino, rel);
+  // docs/sistema.md: solo para sistemas sin doc propio (Shadowdark tiene docs/shadowdark.md)
+  if (!cfg.sistema || cfg.capas.has("shadowdark")) borrar(destino, "docs/sistema.md");
 
   const marcadores = {
     __MODULE_ID__: cfg.id,
@@ -117,6 +125,7 @@ async function main() {
     __AUTOR__: cfg.autor,
     __PREFIJO__: cfg.prefijo,
     __CSS__: cfg.css,
+    __FOUNDRY__: cfg.foundry,
     __SISTEMA__: cfg.sistema ?? "",
     __MUNDO_PRUEBAS__: cfg.mundo,
     __MATERIAL__: cfg.material ?? "",
@@ -134,6 +143,11 @@ async function main() {
     /__[A-Z_]+__/.test(leerTexto(path.join(destino, f)) ?? "")
   );
   if (pendientes.length) console.warn(`⚠ Quedan marcadores sin sustituir en: ${pendientes.join(", ")}`);
+  if (cfg.foundry !== FOUNDRY_BASE)
+    console.warn(
+      `⚠ Foundry v${cfg.foundry}: los MDs están escritos para v${FOUNDRY_BASE}. Adáptalos antes de escribir código ` +
+        "(skill nuevo-proyecto, «Otra versión de Foundry»)."
+    );
 
   execFileSync("git", ["init", "-q", "-b", "main"], { cwd: destino, stdio: "inherit" });
   console.log(`✔ Proyecto creado. Siguientes pasos:
@@ -172,6 +186,8 @@ async function pedirConfiguracion() {
     if (!/^[A-Z][A-Za-z0-9]*$/.test(prefijo)) throw new Error(`Prefijo inválido «${prefijo}»`);
     const css = await pedir("css", "Clase CSS raíz", prefijo.toLowerCase());
     if (!/^[a-z][a-z0-9-]*$/.test(css)) throw new Error(`Clase CSS inválida «${css}»`);
+    const foundry = await pedir("foundry", "Versión de Foundry (generación)", FOUNDRY_BASE);
+    if (!/^\d+$/.test(foundry)) throw new Error(`Versión de Foundry inválida «${foundry}» (p. ej. 13)`);
     const capas = new Set(
       (await pedir("capas", "Capas (shadowdark, aventura; separadas por comas, o «ninguna»)", "ninguna"))
         .split(",")
@@ -190,7 +206,7 @@ async function pedirConfiguracion() {
     if (!["es", "es,en"].includes(idiomas)) throw new Error(`Idiomas inválidos «${idiomas}» (es | es,en)`);
     if (idiomas === "es,en") capas.add("en");
     const mundo = await pedir("mundo", "Mundo de pruebas de Foundry", "(sin definir)");
-    const cfg = { id, titulo, descripcion, autor, prefijo, css, sistema, capas, mundo };
+    const cfg = { id, titulo, descripcion, autor, prefijo, css, foundry, sistema, capas, mundo };
     if (capas.has("aventura")) {
       cfg.material = await pedir(
         "material",
@@ -329,13 +345,20 @@ function ajustarJson(destino, cfg) {
   if (!cfg.capas.has("aventura")) {
     delete pkg.scripts.escena;
     delete pkg.scripts.vista;
+    delete pkg.scripts.tokens;
     delete pkg.scripts.cobertura;
   }
   escribirJson(pkgFile, pkg);
 
   const manFile = path.join(destino, "module.json");
   const man = leerJson(manFile);
-  if (cfg.sistema) man.relationships.systems = [{ id: cfg.sistema, type: "system", compatibility: {} }];
+  man.compatibility = { minimum: cfg.foundry, verified: cfg.foundry };
+  if (cfg.sistema) {
+    const instalado = sistemasInstalados().get(cfg.sistema);
+    if (!instalado) console.warn(`⚠ El sistema ${cfg.sistema} no está instalado en Foundry.`);
+    const compatibility = instalado ? { verified: instalado.version } : {};
+    man.relationships.systems = [{ id: cfg.sistema, type: "system", compatibility }];
+  }
   if (cfg.capas.has("en")) man.languages.find((l) => l.lang === "en").path = "lang/en.json";
   if (cfg.capas.has("aventura")) {
     man.packs = [

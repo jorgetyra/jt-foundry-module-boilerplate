@@ -43,7 +43,8 @@ Si no existe `docs/estilo.md`, ejecuta `definir-estilo` antes de escribir HTML d
    `[[ENLACE?` pendientes y resuélvelas.
 4. **Ayudas para jugadores** (`crear-ayuda`): propón la lista y crea **solo las que apruebe el usuario**.
 5. **Escenas** (`crear-escena`), con sus puntos de confirmación de muros, notas, transiciones y tokens. Al
-   terminar los actores con retrato, `npm run -s escena -- anillos`.
+   terminar los actores con retrato, `npm run -s tokens` (revisión de los recortes con el usuario) y
+   `npm run -s escena -- anillos`.
 6. **Diario de introducción** (trasfondo, ganchos, cómo usar el módulo) y la portada del Adventure
    (`_aventura.yml`: `img`, `caption`, `description`).
 

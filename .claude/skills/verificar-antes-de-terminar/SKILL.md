@@ -7,15 +7,9 @@ metadata:
 
 # Verificar antes de terminar
 
-**Principio:** pruebas antes que afirmaciones, siempre. Saltarse la letra de esta regla es saltarse su espíritu.
-
-## La regla de hierro
-
-```
-NINGUNA AFIRMACIÓN DE «HECHO» SIN UNA PRUEBA EJECUTADA EN ESTE MISMO TURNO
-```
-
-Si no has ejecutado el comando de verificación en este mensaje, no puedes decir que pasa.
+Di que algo está hecho, arreglado o que pasa solo si en este turno has ejecutado el comando que lo demuestra y
+has leído su salida: el usuario actúa sobre lo que afirmas, y una afirmación sin prueba le hace confiar en algo
+que puede estar roto.
 
 ## Antes de afirmar nada
 
@@ -39,26 +33,8 @@ Si no has ejecutado el comando de verificación en este mensaje, no puedes decir
 | «El subagente lo ha hecho» | `git diff` / `git status` con los cambios esperados, y verificarlos | Su informe de éxito |
 | «Cumple lo pedido» | Releer la petición, hacer la lista punto por punto y comprobar cada uno | Que pase `verify` |
 
-## Señales de alarma: PARA
-
-- Usar «debería», «probablemente», «parece que».
-- Celebrar antes de verificar («¡Listo!», «¡Perfecto!»).
-- Ir a hacer commit sin haber verificado.
-- Fiarte del informe de un subagente sin mirar el diff.
-- Verificar solo una parte y extrapolar al resto.
-- Pensar «solo esta vez».
-- **Cualquier frase que dé a entender que algo funciona sin haberlo comprobado.**
-
-## Excusas que no valen
-
-| Excusa | Realidad |
-| --- | --- |
-| «Ahora debería funcionar» | Ejecuta la verificación |
-| «Estoy seguro» | La seguridad no es una prueba |
-| «El lint ha pasado» | El lint no prueba que funcione en Foundry |
-| «El agente dice que ha ido bien» | Compruébalo tú |
-| «Con una comprobación parcial basta» | Lo parcial no demuestra nada |
-| «Lo he dicho con otras palabras» | El espíritu manda sobre la letra |
+Si solo has comprobado una parte, di cuál y qué queda. Lo que dependa de Foundry se entrega como «pendiente de
+probar en Foundry» con los pasos, no como hecho. El informe de un subagente se comprueba en el diff.
 
 ## Cuándo se aplica
 

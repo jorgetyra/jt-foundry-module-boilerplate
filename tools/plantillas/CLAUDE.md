@@ -1,10 +1,10 @@
 # __MODULE_TITLE__: guía para Claude
 
 <!-- capa:sistema -->
-Módulo de **Foundry VTT v13** (instalado: 13.346) para el sistema **__SISTEMA__**. Autor: __AUTOR__.
+Módulo de **Foundry VTT v__FOUNDRY__** para el sistema **__SISTEMA__**. Autor: __AUTOR__.
 <!-- /capa:sistema -->
 <!-- capa:sin-sistema -->
-Módulo de **Foundry VTT v13** (instalado: 13.346), sin sistema de juego concreto. Autor: __AUTOR__.
+Módulo de **Foundry VTT v__FOUNDRY__**, sin sistema de juego concreto. Autor: __AUTOR__.
 <!-- /capa:sin-sistema -->
 ID `__MODULE_ID__`, prefijo i18n `__PREFIJO__`, clase CSS `.__CSS__`. Creado desde `foundry-module-boilerplate`.
 
@@ -16,6 +16,24 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
 
 ## Reglas de trabajo (OBLIGATORIAS)
 
+0. **Plataforma antes que nada.** Al empezar a trabajar en el módulo (cada sesión, antes de cualquier tarea),
+   ejecuta `npm run -s plataforma`: compara la versión de Foundry y el sistema que declara `module.json` con lo
+   instalado. Si falta algo o no coincide, **para y pregunta** qué versión de Foundry y qué sistema usar (lista lo
+   instalado con `npm run -s plataforma -- --instalado`) antes de escribir código o contenido:
+   - **Versión de Foundry**: la base es v13 (los MDs están escritos para ella). Si se elige otra, adapta en ese
+     momento los MDs a esa versión leyendo el código real de `.foundry-src/`: crea `docs/foundry-v<N>.md`
+     (verificado contra el código), actualiza las referencias a v13 de este fichero, del agente
+     `revisor-js-foundry` y de las skills (`grep -rn "v13" CLAUDE.md docs .claude`), y fija
+     `module.json → compatibility`.
+<!-- capa:shadowdark -->
+   - **Sistema**: si cambia o se actualiza, revisa `docs/shadowdark.md` contra `.shadowdark-src/` y actualiza
+     `relationships.systems[].compatibility.verified`.
+<!-- /capa:shadowdark -->
+<!-- capa:sin-shadowdark -->
+   - **Sistema**: si cambia o se actualiza, revisa `docs/sistema.md` (si no hay sistema, créalo con la
+     plantilla del boilerplate) contra `.<sistema>-src/` y actualiza `relationships.systems[].compatibility.verified`.
+<!-- /capa:sin-shadowdark -->
+   Registra la decisión en `docs/decisiones.md`.
 1. **Pregunta antes de cualquier decisión comprometida.** Usa la herramienta de preguntas con opciones y una
    recomendación. Son comprometidas, entre otras:
    - estructura de compendios, IDs, nombres de ficheros o claves que luego sean difíciles de cambiar;
@@ -72,7 +90,7 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
 | `fuentes/mapas/` | Mapas originales (.dd2vtt, imágenes) y escenas exportadas de Foundry. **Fuera de git** |
 | `assets/aventura/` | Imágenes extraídas del PDF original. **Fuera de git**; se regeneran con `python tools/extraer_recursos.py` |
 | `__MATERIAL__/` | Material original con copyright (PDF, texto extraído). **Solo local, no se versiona ni se distribuye** |
-| `tools/mapas/` | Escenas: `escena.mjs` (crear, muros, tokens, notas, transiciones, anillos, sincronizar), `detectar_muros.py`, `vista.py` (capturas de revisión) y `config.json` (tipos de nota y anillo de los tokens) |
+| `tools/mapas/` | Escenas: `escena.mjs` (crear, muros, tokens, notas, transiciones, anillos, sincronizar), `detectar_muros.py`, `vista.py` (capturas de revisión), `tokens.py` (tokens circulares para el anillo) y `config.json` (tipos de nota, anillo y recortes de los tokens) |
 | `tools/cobertura.mjs` | Informe de lo que falta del inventario de `docs/progreso.md` |
 | `build/vistas/` | Capturas de revisión de las escenas (se generan; fuera de git) |
 <!-- /capa:aventura -->
@@ -87,6 +105,12 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
 ### Documentación de contexto: léela cuando toque
 
 - `docs/foundry-v13.md`: API de v13, patrones y errores típicos. **Léela antes de escribir código de Foundry.**
+<!-- capa:sistema -->
+<!-- capa:sin-shadowdark -->
+- `docs/sistema.md`: modelo de datos del sistema __SISTEMA__ (tipos de actor y objeto, campos, tiradas), sacado de
+  `.__SISTEMA__-src/`. **Léelo antes de crear fichas o compendios.**
+<!-- /capa:sin-shadowdark -->
+<!-- /capa:sistema -->
 - `docs/decisiones.md`: decisiones tomadas y pendientes.
 - `docs/estilo.md`: paleta, tipografía y clases de los componentes. **Léela antes de escribir HTML o CSS.**
 - `docs/futuras-integraciones.md`: ideas aplazadas. Pregunta antes de empezar cualquiera.
@@ -98,7 +122,8 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
 - `docs/glosario.md`: términos fijados y dudas abiertas. **Léelo siempre antes de traducir o nombrar.**
 <!-- /capa:aventura -->
 <!-- capa:shadowdark -->
-- `docs/shadowdark.md`: modelo de datos de Shadowdark en Foundry y reglas de conversión a Shadowdark.
+- `docs/shadowdark.md`: modelo de datos de Shadowdark en Foundry, reglas de conversión a Shadowdark e imágenes
+  de criaturas genéricas (tokens de terceros: **pregunta antes de añadir**, con opción «Ninguno»).
 - `referencia/shadowdark/reglas/00-indice.md`: **reglas de Shadowdark** por apartados, con páginas; textos
   íntegros en `referencia/shadowdark/texto/`. Los PDF originales están en `C:\Users\tyrae\Desktop\Rol\Shadowdark\`.
 <!-- /capa:shadowdark -->
@@ -106,6 +131,7 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
 ## Comandos
 
 ```bash
+npm run -s plataforma   # Foundry y sistema de module.json frente a lo instalado (regla 0; -- --instalado lista)
 npm run verify          # lint + prettier --check + validación de JSON/i18n/manifiesto (siempre antes de terminar)
 npm run lint[:fix]      # ESLint (flat config, globales de Foundry)
 npm run format          # Prettier
@@ -120,7 +146,11 @@ python tools/extraer_texto_pdf.py <pdf> <txt>   # texto de un PDF con marcas de 
 npm run -s escena -- <comando> …                # escenas (mira la cabecera de tools/mapas/escena.mjs)
 npm run -s vista -- <clave> [--zona B2:H9] [--ids]   # captura de revisión en build/vistas/
 npm run -s cobertura [-- --estricto]            # inventario de docs/progreso.md frente al compendio
+npm run -s tokens [-- --solo <retrato>]         # tokens circulares para el anillo (revisión en build/vistas/tokens.png)
 <!-- /capa:aventura -->
+<!-- capa:shadowdark -->
+python tools/hoja_tokens.py "skeleton_*"        # hoja de contactos de tokens para criaturas genéricas
+<!-- /capa:shadowdark -->
 ```
 
 Node está en `C:\Program Files\nodejs`. Si `node` no aparece en el PATH de Bash, usa
@@ -163,7 +193,7 @@ Node está en `C:\Program Files\nodejs`. Si `node` no aparece en el PATH de Bash
 
 - `/verificar`: bucle de verificación completo con informe (lint, formato, JSON, i18n, dependencias, diff y pasos
   en Foundry).
-- `/verificar-antes-de-terminar`: regla de hierro «pruebas antes que afirmaciones» (se aplica sola).
+- `/verificar-antes-de-terminar`: pruebas antes que afirmaciones (se aplica sola).
 - `/depuracion-sistematica`: causa raíz antes de arreglar (fallos, errores de consola, comportamientos raros).
 - `/revision-seguridad`: revisión de seguridad del diff (XSS, permisos, queries y sockets) con informe.
 - `/registrar-preferencia`: pasa preferencias y correcciones a los ficheros de guía (se aplica sola).

@@ -1,11 +1,25 @@
 {
   "tiposNota": {
-    "sala": { "icono": "icons/svg/book.svg", "color": "#c8a050" }
+    "sala": {
+      "icono": "icons/svg/book.svg",
+      "color": "#c8a050"
+    }
   },
   "anillo": {
     "enabled": true,
-    "colors": { "ring": "#000000", "background": null },
+    "colors": {
+      "ring": "#000000",
+      "background": null
+    },
     "effects": 1,
-    "subject": { "scale": 1, "texture": null }
+    "subject": {
+      "scale": 1,
+      "texture": null
+    }
+  },
+  "tokens": {
+    "px": 512,
+    "diametro": 0.74,
+    "recortes": {}
   }
 }

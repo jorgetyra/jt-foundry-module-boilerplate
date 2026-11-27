@@ -90,3 +90,21 @@ se registra en `docs/decisiones.md`). ❓ = sin criterio todavía: pregunta prop
 | Conjuros | Spell del compendio del sistema copiados en la ficha, con nombre y texto del manual ES y «1 vez al día» | 🔁 |
 | Varitas | Regla de Shadowdark (sin cargas) | 🔁 |
 | Unidades | Pies, como el original | 🔁 |
+
+## Imágenes de criaturas genéricas (tokens de terceros)
+
+Regla de __AUTOR__ (2026-11-27), para criaturas **sin imagen propia en la aventura** (esqueletos, ratas,
+bandidos…). Si la aventura ya trae retrato o ilustración, se usa esa y no se busca nada.
+
+1. Busca candidatos en la colección de tokens de Shadowdark (`C:\Users\tyrae\Desktop\Rol\Shadowdark\tokens`,
+   nombres en inglés: `skeleton_*`, `undead_*`, `rat_*`…) y genera una hoja de contactos numerada:
+   `python tools/hoja_tokens.py "skeleton_*" "undead_*"` → `build/tokens/…png`.
+2. **Antes de añadir nada, enséñale la hoja al usuario** (enlace al PNG) y pregunta con opciones: tu propuesta
+   (la que mejor encaje con la descripción de la aventura), una o dos alternativas y **«Ninguno»** (sin imagen:
+   la configurará él a mano en Foundry). Si elige «Ninguno», el actor se queda con su icono y se anota en
+   `docs/decisiones.md`.
+3. Con la elegida: cópiala a `assets/tokens/<clave-del-actor>.png` (**fuera de git**: es material comercial de
+   Dead Hawk Publishing, licencia de terceros de Shadowdark) y añade una línea a `assets/tokens/ORIGEN.md`
+   (versionado): `<clave> ← tokens/<fichero original>`, para poder restaurarla.
+4. Úsala como `img` del actor y `prototypeToken.texture.src` (`modules/<id>/assets/tokens/<clave>.png`).
+5. **Sin anillo dinámico**: estos tokens ya traen su marco circular. `escena -- anillos` no los toca.

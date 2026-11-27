@@ -2,13 +2,13 @@
 
 __DESCRIPCION__
 
-Módulo de Foundry VTT v13. Autor: __AUTOR__.
+Módulo de Foundry VTT v__FOUNDRY__. Autor: __AUTOR__.
 
 > Uso privado.
 
 ## Desarrollo
 
-Requisitos: Node.js LTS y Foundry VTT v13.
+Requisitos: Node.js LTS y Foundry VTT v__FOUNDRY__ (comprueba lo instalado con `npm run -s plataforma`).
 
 ```bash
 npm install

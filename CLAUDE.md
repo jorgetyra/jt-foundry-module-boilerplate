@@ -19,7 +19,7 @@ Este repositorio es la **plantilla** de los módulos de Foundry VTT v13 de Jorge
    - `npm run verify` en el boilerplate;
    - `node tools/init.mjs` en una carpeta temporal del scratchpad con, al menos, estas combinaciones:
      `--capas shadowdark,aventura --idiomas es,en`, `--capas ninguna --idiomas es` y
-     `--capas ninguna --sistema dnd5e`; dentro de cada una, enlaza `node_modules` del boilerplate (junction) y
+     `--capas ninguna --sistema dnd5e --foundry 12`; dentro de cada una, enlaza `node_modules` del boilerplate (junction) y
      ejecuta `npm run verify`; comprueba que no quedan marcadores (`__X__`) ni líneas `capa:`;
    - si tocas `tools/mapas/`, prueba los comandos con un mapa sintético y **mira las vistas** generadas.
 

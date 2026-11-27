@@ -18,6 +18,7 @@
       "Bash(git log:*)",
       "Bash(git show:*)",
       "Bash(git blame:*)",
+      "Bash(npm run -s plataforma:*)",
       "Bash(npm run -s id:*)",
       "Bash(npm run -s escena:*)",
       "Bash(npm run -s vista:*)",
@@ -27,7 +28,8 @@
       "mcp__claude_ai_Notion__notion-fetch",
       "mcp__claude_ai_Notion__notion-search",
       "mcp__claude_ai_Notion__notion-query-data-sources",
-      "mcp__claude_ai_Notion__notion-get-file-download-urls"
+      "mcp__claude_ai_Notion__notion-get-file-download-urls",
+      "Bash(python tools/hoja_tokens.py:*)"
     ],
     "deny": [
       "Edit(./.foundry-src/**)",

@@ -52,7 +52,7 @@ español.
 - `console.log` de depuración (usa el `log()` de `constants.mjs`).
 - Números mágicos (umbrales, tiempos, tamaños) que no son constantes con nombre.
 - CSS sin el prefijo `.__CSS__`.
-- Abstracciones especulativas (YAGNI), funciones de más de 50 líneas o anidación de más de 4 niveles.
+- Abstracciones especulativas (YAGNI), funciones de más de 50 líneas o 4 niveles de anidación o más.
 
 ## Formato del informe
 ```

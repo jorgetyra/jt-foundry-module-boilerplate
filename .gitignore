@@ -12,6 +12,12 @@ build/
 .*-src
 referencia/
 
+# capa:shadowdark
+# Tokens de terceros (colección de tokens de Shadowdark, material comercial): solo ORIGEN.md se versiona
+assets/tokens/*
+!assets/tokens/ORIGEN.md
+# /capa:shadowdark
+
 # Sistema / editor
 .DS_Store
 Thumbs.db

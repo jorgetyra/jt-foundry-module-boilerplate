@@ -14,7 +14,7 @@
  *   npm run -s escena -- nota <clave> <clave-diario> <clave-página|-> <casilla> [--tipo sala] [--texto "…"]
  *   npm run -s escena -- transicion <escena> <casilla> <escena-destino> <casilla> [--nombre "…"] [--ancho 1]
  *                                   [--alto 1] [--solo-ida]
- *   npm run -s escena -- anillos [--todos]       (anillo dinámico en actores con retrato y sus tokens)
+ *   npm run -s escena -- anillos                 (anillo dinámico y token circular en actores con retrato; antes: npm run -s tokens)
  *   npm run -s escena -- mover <clave> <ref> <casilla>
  *   npm run -s escena -- borrar <clave> <tokens|notes|lights> <ref>…
  *   npm run -s escena -- sincronizar <clave> <exportado-de-foundry.json>
@@ -66,7 +66,6 @@ const { values: op, positionals } = parseArgs({
     ancho: { type: "string", default: "1" },
     alto: { type: "string", default: "1" },
     "solo-ida": { type: "boolean", default: false },
-    todos: { type: "boolean", default: false },
     reemplazar: { type: "boolean", default: false },
   },
 });
@@ -93,7 +92,7 @@ const COMANDOS = {
       alto: Number(op.alto),
       soloIda: op["solo-ida"],
     }),
-  anillos: () => aplicarAnillos({ todos: op.todos }),
+  anillos: () => aplicarAnillos(),
 };
 const COLECCIONES = [
   "walls",

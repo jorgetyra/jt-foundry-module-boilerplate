@@ -28,13 +28,17 @@ Formato: fecha · decisión · motivo. Las decisiones pendientes se preguntan a 
   en Foundry. Los ajustes vuelven por chat o exportando la escena de Foundry (`escena.mjs sincronizar`).
 - **__FECHA__** · Notas de mapa: **solo una por sala** (icono de libro); otros tipos, solo si se aprueban
   (`tools/mapas/config.json`). Transiciones entre escenas con regiones `teleportToken`.
-- **__FECHA__** · **Anillo dinámico** de v13 en los actores con retrato propio y sus tokens: **negro, sin fondo**.
+- **__FECHA__** · **Anillo dinámico** de v13 en los actores con retrato propio y sus tokens: **negro, sin fondo**. Como
+  el anillo no recorta la imagen, el token es `<retrato>-token.webp` (`tools/mapas/tokens.py`): un cuadrado desde
+  arriba del retrato, ajustado por retrato, en un círculo blanco con el borde transparente.
 - **__FECHA__** · **Ayudas para jugadores**: solo las que apruebe __AUTOR__; un diario por ayuda en la carpeta
   «Ayudas para jugadores», oculto hasta que el GM lo muestre.
 <!-- /capa:aventura -->
 <!-- capa:shadowdark -->
 - **__FECHA__** · Reglas de Shadowdark de referencia en `../_referencia/shadowdark` (enlace `referencia/shadowdark`, fuera de
   git), compartidas con los demás módulos.
+- **__FECHA__** · Criaturas genéricas sin imagen en la aventura: token de la colección de Shadowdark elegido por
+  __AUTOR__ (o ninguno), en `assets/tokens/` fuera de git con `ORIGEN.md`, y **sin anillo dinámico** (ya traen marco).
 <!-- /capa:shadowdark -->
 
 ### Contenido y Foundry

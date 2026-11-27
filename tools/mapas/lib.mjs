@@ -78,9 +78,16 @@ export function listarDocumentos(carpeta) {
     .map((n) => ({ file: path.join(dir, n), doc: leerYaml(path.join(dir, n)) }));
 }
 
-/** ¿La imagen es un retrato propio del módulo (y no un icono genérico de Foundry o del sistema)? */
+/**
+ * ¿La imagen es un retrato propio del módulo, apto para el anillo dinámico? No lo son los iconos genéricos de
+ * Foundry o del sistema ni los tokens de terceros de assets/tokens/, que ya traen su propio marco.
+ */
 export function esRetrato(src) {
-  return typeof src === "string" && src.startsWith(`modules/${manifest.id}/`);
+  return (
+    typeof src === "string" &&
+    src.startsWith(`modules/${manifest.id}/`) &&
+    !src.startsWith(`modules/${manifest.id}/assets/tokens/`)
+  );
 }
 
 /** Busca un documento por flags.<módulo>.clave en una subcarpeta del compendio (actores, diarios…). */

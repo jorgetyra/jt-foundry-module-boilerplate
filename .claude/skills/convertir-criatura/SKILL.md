@@ -20,6 +20,9 @@ description: Convierte un PNJ o monstruo de otro sistema (estadísticas OSR HD/H
    await extractPack(".shadowdark-src/packs/monsters", "<scratchpad>/sd-monsters", { yaml: true });
    ```
    y copia la estructura (incluidos `_stats`, `prototypeToken` e `img`).
+   **Imagen**: la de la aventura si la trae; si es una criatura genérica sin imagen, sigue «Imágenes de criaturas
+   genéricas» de `docs/shadowdark.md` (hoja de contactos de la colección de tokens, **preguntar antes de añadir**,
+   con la opción «Ninguno» para que el usuario la configure a mano).
 4. Si hay que traducir, usa la skill `traducir` (glosario y dudas).
 5. Escribe el YAML en `src/packs/<pack>/actores/<clave>.yml` (un fichero por actor):
    - `_id` nuevo con `npm run -s id` (nunca a mano). `folder:` = `_id` de `carpetas/raiz-actores.yml` (o de una
@@ -29,8 +32,11 @@ description: Convierte un PNJ o monstruo de otro sistema (estadísticas OSR HD/H
      encontrarlo desde el código.
    - `system.notes`: HTML con personalidad, «Quiere:», tácticas y referencia de página (`p. 13`).
 <!-- capa:aventura -->
-6. Si el actor tiene retrato propio (`img` en `modules/__MODULE_ID__/…`), ejecuta `npm run -s escena -- anillos`
-   para ponerle el anillo dinámico del proyecto (`tools/mapas/config.json`).
+6. Si el actor tiene retrato propio (`img` en `modules/__MODULE_ID__/…`):
+   - `npm run -s tokens -- --solo <retrato>` genera el token circular. **Enseña al usuario
+     `build/vistas/tokens.png`** y ajusta el recorte en `tools/mapas/config.json → tokens.recortes` hasta que la cara
+     y lo esencial del dibujo queden centrados y dentro del círculo.
+   - `npm run -s escena -- anillos` le pone ese token y el anillo dinámico del proyecto.
 <!-- /capa:aventura -->
 7. Ejecuta la skill `verificar`.
 

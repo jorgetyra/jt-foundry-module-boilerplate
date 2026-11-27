@@ -119,6 +119,10 @@ Alternativa clásica: `"socket": true` en `module.json` y `game.socket.emit/on("
   comportamiento con `CONFIG.RegionBehavior.dataModels` y `documentTypes` en `module.json`.
 - Las **luces** y **sonidos ambientales** se pueden activar o desactivar por código (`hidden`) para los
   cambios de estado (antorchas que se encienden).
+- **Anillo dinámico** (`ring.enabled`): el anillo **no recorta** la imagen del token; el shader pinta el sujeto
+  encima del anillo. Un retrato rectangular lo tapa: el token necesita una imagen circular con el borde transparente
+  y el dibujo dentro del interior del anillo (≈ 0,74 del lado con el anillo por defecto: grosor 0,127 por lado).
+  Ver `tools/mapas/tokens.py`.
 - v13 **no tiene niveles nativos** (llegan en v14): o una escena por planta, o todas en una. Ver
   `docs/decisiones.md`.
 

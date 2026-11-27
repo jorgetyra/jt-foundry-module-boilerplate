@@ -1,5 +1,5 @@
 # Dependencias de Python de las herramientas (pip install -r tools/requirements.txt)
 pymupdf>=1.24      # extraer_texto_pdf.py, extraer_recursos.py: texto e imágenes de los PDF
-pillow>=10         # mapas/: imágenes de escena y vistas de revisión
+pillow>=10         # mapas/: imágenes de escena, vistas de revisión y tokens circulares
 numpy>=1.26        # mapas/detectar_muros.py
-pyyaml>=6          # mapas/vista.py: lee las escenas YAML
+pyyaml>=6          # mapas/vista.py, mapas/tokens.py: leen los YAML del compendio
