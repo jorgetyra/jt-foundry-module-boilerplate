@@ -294,6 +294,9 @@ unas 5.600 líneas de Python que necesitan `uv`; en su lugar, `/verificar` ejecu
 - **2026-12-05** · Publicado en GitHub como `jorgetyra/jt-foundry-module-boilerplate` (público; solo el propietario
   escribe y acepta PR). Commits con el email noreply de GitHub. Las skills adaptadas se publican con su
   `LICENCIA-ORIGINAL.txt` (MIT y CC BY-SA lo exigen); el material comercial sigue fuera de git.
+- **2026-12-05** · `main` protegida en GitHub, también para el propietario: todo cambio entra por PR (sin
+  aprobaciones obligatorias, para poder fusionar los propios), historial lineal, conversaciones resueltas, sin
+  force push ni borrado. Para trabajar: rama → `git push -u origin <rama>` → `gh pr create` → fusionar en GitHub.
 - **2026-11-26** · Núcleo genérico de Foundry v13 más capas opcionales (`shadowdark`, `aventura`, `en`).
 - **2026-11-26** · `npm run init` copia a una carpeta nueva en lugar de modificar el boilerplate.
 - **2026-11-26** · Skills de terceros copiadas, revisadas y adaptadas (no se instalan con `npx skills`).
