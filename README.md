@@ -124,7 +124,7 @@ git add -A && git commit -m "Estructura inicial desde foundry-module-boilerplate
 ## Qué trae cada proyecto
 
 ```
-CLAUDE.md                 guía para Claude (reglas, mapa, comandos, skills); se mantiene viva
+CLAUDE.md                 guía para Claude (reglas, mapa, comandos); se mantiene viva
 README.md                 presentación del módulo
 module.json, package.json
 scripts/                  constants.mjs (MODULE_ID, t(), log()) y main.mjs (init/ready)
@@ -328,6 +328,8 @@ unas 5.600 líneas de Python que necesitan `uv`; en su lugar, `/verificar` ejecu
 - **2026-11-27** · El anillo dinámico no recorta la imagen: `tools/mapas/tokens.py` genera `<retrato>-token.webp`
   circular (recorte por retrato en `config.json`, revisión con capturas) y `escena -- anillos` solo pone anillo a
   los actores que lo tienen.
+- **2026-12-09** · `CLAUDE.md` sin lista de skills ni comandos estándar (`lint`, `format`, `npm audit`): Claude ya
+  ve las skills y lee `package.json`; así se ahorra contexto en cada sesión.
 - **2026-11-27** · Auditoría de instrucciones: las skills adaptadas de superpowers (`verificar-antes-de-terminar`,
   `depuracion-sistematica`) mantienen sus reglas en tono normal, con el motivo, sin mayúsculas ni listas de
   excusas; la anidación máxima del código es de 3 niveles también en el revisor.

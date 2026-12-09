@@ -36,8 +36,8 @@ Este repositorio es la **plantilla** de los módulos de Foundry VTT v13 de Jorge
 ## Al añadir algo
 
 - **Skill nueva**: `.claude/skills/<nombre>/SKILL.md` con `name` y una `description` que diga qué hace y cuándo
-  usarla. Si es de una capa, añádela a `FICHEROS_DE_CAPA`; lístala en la plantilla de `CLAUDE.md` (en su bloque
-  de capa) y en la tabla de skills del README.
+  usarla. Si es de una capa, añádela a `FICHEROS_DE_CAPA`; lístala en la tabla de skills del README (no en
+  `CLAUDE.md`: Claude ya ve el nombre y la descripción de cada skill).
 - **Skill de terceros**: léela entera (y sus scripts), cópiala con su licencia en `LICENCIA-ORIGINAL.txt`, el
   origen y el commit en `metadata.adaptado-de`, y añádela a la tabla de licencias del README.
 - **Herramienta**: en `tools/`, con su uso en la cabecera, en la tabla de herramientas del README y en los

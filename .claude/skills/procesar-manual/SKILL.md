@@ -1,6 +1,6 @@
 ---
 name: procesar-manual
-description: Convierte un manual de reglas (PDF) en una referencia consultable en ../_referencia/<nombre>/: texto íntegro con páginas para hacer grep y apartados en Markdown, fieles al manual y con cada dato citado y verificado. Úsala cuando el usuario quiera añadir un manual, suplemento o bestiario de referencia, o ampliar o corregir uno existente.
+description: "Convierte un manual de reglas (PDF) en una referencia consultable en ../_referencia/<nombre>/: texto íntegro con páginas para hacer grep y apartados en Markdown, fieles al manual y con cada dato citado y verificado. Úsala cuando el usuario quiera añadir un manual, suplemento o bestiario de referencia, o ampliar o corregir uno existente."
 ---
 
 # Procesar un manual de referencia
