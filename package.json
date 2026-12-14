@@ -15,13 +15,14 @@
     "check:json": "node tools/check-json.mjs",
     "packs:build": "node tools/packs.mjs build",
     "packs:extract": "node tools/packs.mjs extract",
-    "verify": "npm run lint && npm run format:check && npm run check:json",
+    "verify": "npm run lint && npm run format:check && npm run check:json && npm run check:babele",
     "id": "node tools/nuevo-id.mjs",
     "plataforma": "node tools/plataforma.mjs",
     "escena": "node tools/mapas/escena.mjs",
     "vista": "python tools/mapas/vista.py",
     "tokens": "python tools/mapas/tokens.py",
-    "cobertura": "node tools/cobertura.mjs"
+    "cobertura": "node tools/cobertura.mjs",
+    "check:babele": "node tools/check-babele.mjs"
   },
   "engines": {
     "node": ">=20"

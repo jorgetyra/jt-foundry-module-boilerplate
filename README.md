@@ -136,7 +136,7 @@ docs/                     foundry-v13, decisiones, estilo, futuras-integraciones
                           (+ aventura, glosario, progreso, shadowdark o sistema según las capas)
 fuentes/notion/           copia de Notion (capa aventura; versionada)
 fuentes/mapas/            .dd2vtt, imágenes, escenas exportadas (fuera de git)
-tools/                    link, plataforma, packs, check-json, nuevo-id, extraer_texto_pdf.py, requirements.txt
+tools/                    link, plataforma, packs, check-json, check-babele, nuevo-id, extraer_texto_pdf.py, requirements.txt
 tools/mapas/              escena.mjs, dd2vtt.mjs, lib.mjs, detectar_muros.py, vista.py (capa aventura)
 .claude/                  settings.json (permisos), skills/, agents/
 referencia/<nombre>/      enlaces a ../_referencia/<nombre> (fuera de git)
@@ -217,13 +217,14 @@ Agente `revisor-js-foundry`: revisión de JS (async, errores, XSS, permisos, API
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm run verify` | `lint` + `format:check` + `check:json` |
+| `npm run verify` | `lint` + `format:check` + `check:json` + `check:babele` |
+| `npm run check:babele` | Traducciones de Babele en `lang/babele/<idioma>/`: una entrada por documento de `src/packs` (clave `_id`), sin claves sobrantes y con los mismos `@UUID` y `[[…]]` que el original. Guía en `docs/babele.md` |
 | `npm run check:json` | JSON válido, idiomas (y mismas claves en es/en), claves i18n usadas, rutas del manifiesto y **todas las referencias**: `@UUID` de `lang` y de los compendios, destinos de teletransporte, `documentUuid` de tablas y `entryId`/`pageId`/`actorId` de notas y tokens |
 | `npm run packs:build` / `packs:extract` | YAML ↔ LevelDB (los Adventure se ensamblan desde un fichero por documento y se validan los `_id`) |
 | `npm run -s plataforma [-- --instalado]` | Foundry y sistema de `module.json` frente a lo instalado (regla 0) |
 | `npm run -s id -- 5` | IDs nuevos de Foundry |
 | `npm run link` / `unlink` | Junctions de desarrollo y referencias |
-| `python tools/extraer_texto_pdf.py <pdf> <txt>` | Texto de un PDF con `===== PAGE n =====` |
+| `python tools/extraer_texto_pdf.py <pdf> <txt> [--ocr] [--modo texto]` | Texto de un PDF con `===== PAGE n =====`; `--ocr` para PDF de solo imagen (Tesseract), `--modo texto` si salen palabras partidas o columnas mezcladas |
 | `python tools/extraer_recursos.py` | Imágenes de un PDF a `assets/aventura/` (aventura) |
 | `npm run -s escena -- …` | `info`, `nueva`, `dd2vtt`, `muros`, `muro añadir/tipo/borrar`, `token`, `nota [--tipo]`, `transicion`, `anillos`, `mover`, `borrar`, `sincronizar` (aventura) |
 | `npm run -s cobertura [-- --estricto]` | Inventario de `docs/progreso.md` frente al compendio: lo que falta, salas sin nota, escenas sin muros, marcas pendientes (aventura) |

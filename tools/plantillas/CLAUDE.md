@@ -121,18 +121,24 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
   `fuentes/notion/` y/o `__MATERIAL__/`.
 - `docs/glosario.md`: términos fijados y dudas abiertas. **Léelo siempre antes de traducir o nombrar.**
 <!-- /capa:aventura -->
+- `docs/babele.md`: traducir compendios con Babele (registro, formato de los ficheros, claves por `_id`, qué cambia
+  al traducir). **Léela antes de añadir traducciones a `lang/babele/`.**
 <!-- capa:shadowdark -->
 - `docs/shadowdark.md`: modelo de datos de Shadowdark en Foundry, reglas de conversión a Shadowdark e imágenes
   de criaturas genéricas (tokens de terceros: **pregunta antes de añadir**, con opción «Ninguno»).
 - `referencia/shadowdark/reglas/00-indice.md`: **reglas de Shadowdark** por apartados, con páginas; textos
   íntegros en `referencia/shadowdark/texto/`. Los PDF originales están en `C:\Users\tyrae\Desktop\Rol\Shadowdark\`.
+- `referencia/shadowdark/contenido/00-indice.md`: el **contenido** del manual ES por partes (clases, conjuros, equipo,
+  bestiario, objetos mágicos, tablas), con el nombre del documento del sistema entre paréntesis y la correspondencia
+  EN→ES en `99-correspondencia.json`. Úsalo para nombrar y traducir contenido de Shadowdark.
 <!-- /capa:shadowdark -->
 
 ## Comandos
 
 ```bash
 npm run -s plataforma   # Foundry y sistema de module.json frente a lo instalado (regla 0; -- --instalado lista)
-npm run verify          # lint + prettier --check + validación de JSON/i18n/manifiesto (siempre antes de terminar)
+npm run verify          # lint + prettier --check + JSON/i18n/manifiesto + Babele (siempre antes de terminar)
+npm run check:babele    # traducciones de Babele (lang/babele): una por documento, con los mismos @UUID y [[…]]
 npm run check:json      # JSON válido, idiomas, claves i18n usadas que existen, @UUID de lang válidos, rutas del manifiesto
 npm run packs:build     # compila src/packs/** en packs/ (CIERRA el mundo de Foundry antes: LevelDB queda bloqueado)
 npm run packs:extract   # packs/ -> src/packs/** (tras editar contenido dentro de Foundry)

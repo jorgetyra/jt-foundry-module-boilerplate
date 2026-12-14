@@ -91,6 +91,26 @@ se registra en `docs/decisiones.md`). ❓ = sin criterio todavía: pregunta prop
 | Varitas | Regla de Shadowdark (sin cargas) | 🔁 |
 | Unidades | Pies, como el original | 🔁 |
 
+## Qué trae ya el sistema (módulos de expansión)
+
+Antes de crear contenido de un suplemento (clases, conjuros, monstruos…), mira si el sistema ya lo trae: sus
+compendios incluyen contenido de varios libros, marcado en `system.source.title` (`core-rules`, `cursed-scroll-1`…).
+Inventario rápido, extrayendo una copia de los packs (con Foundry abierto están bloqueados):
+
+```js
+// node --input-type=module -e
+import { extractPack } from "@foundryvtt/foundryvtt-cli";
+import fs from "node:fs";
+for (const p of ["classes", "talents", "spells", "magic-items", "gear", "monsters", "rollable-tables"]) {
+  fs.cpSync(`.shadowdark-src/packs/${p}`, `<scratchpad>/src/${p}`, { recursive: true, filter: (f) => !f.endsWith("LOCK") });
+  await extractPack(`<scratchpad>/src/${p}`, `<scratchpad>/sd/${p}`, { log: false });
+}
+// después: agrupa por system.source.title y lista los nombres
+```
+
+En un módulo de expansión, anota el resultado en una sección «Qué trae ya el sistema» de este fichero (por libro y
+tipo) y consúltala antes de crear un documento: **no dupliques lo que ya trae el sistema**.
+
 ## Imágenes de criaturas genéricas (tokens de terceros)
 
 Regla de __AUTOR__ (2026-11-27), para criaturas **sin imagen propia en la aventura** (esqueletos, ratas,
