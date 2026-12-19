@@ -10,6 +10,7 @@
  *   npm run -s escena -- muro <clave> añadir <punto> <punto> [<punto>…] [--tipo puerta]
  *   npm run -s escena -- muro <clave> tipo <ref>… --tipo <tipo>
  *   npm run -s escena -- muro <clave> borrar <ref>…
+ *   npm run -s escena -- sueltos <clave> [--tol 4] [--max 0.3]    (extremos de muro que no tocan otro muro)
  *   npm run -s escena -- token <clave> <clave-actor> <casilla> [--oculto]
  *   npm run -s escena -- nota <clave> <clave-diario> <clave-página|-> <casilla> [--tipo sala] [--texto "…"]
  *   npm run -s escena -- transicion <escena> <casilla> <escena-destino> <casilla> [--nombre "…"] [--ancho 1]
@@ -29,6 +30,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { aplicarAnillos } from "./anillos.mjs";
 import { convertirDd2vtt } from "./dd2vtt.mjs";
+import { extremosSueltos } from "./sueltos.mjs";
 import { crearTransicion } from "./transiciones.mjs";
 import {
   TIPOS_MURO,
@@ -67,6 +69,8 @@ const { values: op, positionals } = parseArgs({
     alto: { type: "string", default: "1" },
     "solo-ida": { type: "boolean", default: false },
     reemplazar: { type: "boolean", default: false },
+    tol: { type: "string", default: "4" },
+    max: { type: "string", default: "0.3" },
   },
 });
 
@@ -76,6 +80,7 @@ const COMANDOS = {
   dd2vtt,
   muros,
   muro,
+  sueltos: (clave) => extremosSueltos(clave, { tol: Number(op.tol), max: Number(op.max) }),
   token,
   nota,
   mover,
