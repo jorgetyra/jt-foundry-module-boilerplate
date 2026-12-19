@@ -39,7 +39,9 @@ export function extremosSueltos(clave, { tol, max }) {
       const tipo = w.flags?.[manifest.id]?.tipo ?? "muro";
       const aviso = `  ${w._id.slice(0, 4)} (${tipo}) en ${casilla(x, y)}: otro muro a ${(cerca.d / g).toFixed(2)} casillas`;
       if (cerca.d <= max * g)
-        console.log(`${aviso}\n      npm run -s escena -- muro ${clave} añadir ${casilla(x, y)} ${casilla(cerca.x, cerca.y)}`);
+        console.log(
+          `${aviso}\n      npm run -s escena -- muro ${clave} añadir ${casilla(x, y)} ${casilla(cerca.x, cerca.y)}`
+        );
       else console.log(`${aviso} (revísalo en la vista)`);
     }
   }
