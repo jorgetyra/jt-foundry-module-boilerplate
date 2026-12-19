@@ -121,26 +121,29 @@ imágenes (`fuentes/mapas/`). Resumen en `docs/aventura.md`; estado de la migrac
   `fuentes/notion/` y/o `__MATERIAL__/`.
 - `docs/glosario.md`: términos fijados y dudas abiertas. **Léelo siempre antes de traducir o nombrar.**
 <!-- /capa:aventura -->
+- `docs/babele.md`: traducir compendios con Babele (registro, formato de los ficheros, claves por `_id`, qué cambia
+  al traducir). **Léela antes de añadir traducciones a `lang/babele/`.**
 <!-- capa:shadowdark -->
 - `docs/shadowdark.md`: modelo de datos de Shadowdark en Foundry, reglas de conversión a Shadowdark e imágenes
   de criaturas genéricas (tokens de terceros: **pregunta antes de añadir**, con opción «Ninguno»).
 - `referencia/shadowdark/reglas/00-indice.md`: **reglas de Shadowdark** por apartados, con páginas; textos
   íntegros en `referencia/shadowdark/texto/`. Los PDF originales están en `C:\Users\tyrae\Desktop\Rol\Shadowdark\`.
+- `referencia/shadowdark/contenido/00-indice.md`: el **contenido** del manual ES por partes (clases, conjuros, equipo,
+  bestiario, objetos mágicos, tablas), con el nombre del documento del sistema entre paréntesis y la correspondencia
+  EN→ES en `99-correspondencia.json`. Úsalo para nombrar y traducir contenido de Shadowdark.
 <!-- /capa:shadowdark -->
 
 ## Comandos
 
 ```bash
 npm run -s plataforma   # Foundry y sistema de module.json frente a lo instalado (regla 0; -- --instalado lista)
-npm run verify          # lint + prettier --check + validación de JSON/i18n/manifiesto (siempre antes de terminar)
-npm run lint[:fix]      # ESLint (flat config, globales de Foundry)
-npm run format          # Prettier
+npm run verify          # lint + prettier --check + JSON/i18n/manifiesto + Babele (siempre antes de terminar)
+npm run check:babele    # traducciones de Babele (lang/babele): una por documento, con los mismos @UUID y [[…]]
 npm run check:json      # JSON válido, idiomas, claves i18n usadas que existen, @UUID de lang válidos, rutas del manifiesto
 npm run packs:build     # compila src/packs/** en packs/ (CIERRA el mundo de Foundry antes: LevelDB queda bloqueado)
 npm run packs:extract   # packs/ -> src/packs/** (tras editar contenido dentro de Foundry)
 npm run -s id -- 5      # genera 5 _id nuevos de Foundry (16 caracteres); nunca los inventes a mano
 npm run link | unlink   # enlaces de desarrollo (módulo en Data/modules, .foundry-src, referencias)
-npm audit               # avisos de seguridad de las dependencias de desarrollo
 python tools/extraer_texto_pdf.py <pdf> <txt>   # texto de un PDF con marcas de página
 <!-- capa:aventura -->
 npm run -s escena -- <comando> …                # escenas (mira la cabecera de tools/mapas/escena.mjs)
@@ -188,32 +191,6 @@ Node está en `C:\Program Files\nodejs`. Si `node` no aparece en el PATH de Bash
   `User#query` hacia el GM activo (ver `docs/foundry-v13.md`).
 - Integraciones con otros módulos sin API pública: todo acceso a sus datos internos va aislado en
   `scripts/integraciones/<modulo>.mjs`.
-
-## Skills y agentes del proyecto
-
-- `/verificar`: bucle de verificación completo con informe (lint, formato, JSON, i18n, dependencias, diff y pasos
-  en Foundry).
-- `/verificar-antes-de-terminar`: pruebas antes que afirmaciones (se aplica sola).
-- `/depuracion-sistematica`: causa raíz antes de arreglar (fallos, errores de consola, comportamientos raros).
-- `/revision-seguridad`: revisión de seguridad del diff (XSS, permisos, queries y sockets) con informe.
-- `/registrar-preferencia`: pasa preferencias y correcciones a los ficheros de guía (se aplica sola).
-- `/procesar-manual`: convierte un manual en apartados consultables y verificados en `../_referencia/`.
-- `/definir-estilo`: entrevista de estilo a partir de capturas y explicaciones → `docs/estilo.md` y CSS.
-- `/sincronizar-i18n`: añade o revisa claves de `lang/*.json`.
-<!-- capa:aventura -->
-- `/migrar-aventura`: dirige la migración completa de forma autónoma y retomable.
-- `/importar-notion`: copia las páginas de Notion a `fuentes/notion/` y detecta cambios.
-- `/crear-escena`: escenas desde .dd2vtt o imagen, con revisión por capturas de muros, notas y tokens.
-- `/crear-sala`: crea el diario de una sala o localización a partir del texto fuente.
-- `/crear-ayuda`: propone ayudas para jugadores y crea solo las que apruebes (diarios ocultos).
-- `/traducir`: traduce un bloque aplicando el glosario y preguntando las dudas.
-<!-- /capa:aventura -->
-<!-- capa:shadowdark -->
-- `/convertir-criatura`: pasa un bloque de estadísticas de otro sistema a un actor NPC de Shadowdark en YAML.
-<!-- /capa:shadowdark -->
-- Agente `revisor-js-foundry`: revisa los cambios de JS (async, errores, XSS, API v13). Úsalo tras los cambios
-  de código no triviales.
-- De Claude Code: `/code-review`, `/security-review` y `/simplify`.
 
 ## Resumen de las decisiones clave (detalle en `docs/decisiones.md`)
 

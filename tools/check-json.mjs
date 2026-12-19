@@ -79,9 +79,17 @@ if (prefijo) {
 
 const ficherosDePacks = walk(path.join(root, "src/packs")).filter((f) => f.endsWith(".yml"));
 const textoDePacks = new Map(ficherosDePacks.map((f) => [f, fs.readFileSync(f, "utf8")]));
-const idsDePacks = new Set(
-  [...textoDePacks.values()].flatMap((t) => [...t.matchAll(/\b_id: '?([A-Za-z0-9]{16})\b/g)].map((m) => m[1]))
-);
+const idsDePacks = new Set();
+// Un _id repetido (documentos o documentos incrustados) hace que la compilación del compendio pise datos.
+const ficheroDeId = new Map();
+for (const [file, texto] of textoDePacks) {
+  for (const [, id] of texto.matchAll(/\b_id: '?([A-Za-z0-9]{16})\b/g)) {
+    const rel = path.relative(root, file).replaceAll("\\", "/");
+    if (idsDePacks.has(id)) errors.push(`${rel}: _id repetido ${id} (también en ${ficheroDeId.get(id)})`);
+    idsDePacks.add(id);
+    ficheroDeId.set(id, rel);
+  }
+}
 
 /**
  * _id de documento de un UUID de Foundry: «Actor.<id>», «JournalEntry.<id>.JournalEntryPage.<id>»,

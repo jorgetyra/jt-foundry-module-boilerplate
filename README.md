@@ -124,7 +124,7 @@ git add -A && git commit -m "Estructura inicial desde foundry-module-boilerplate
 ## Qué trae cada proyecto
 
 ```
-CLAUDE.md                 guía para Claude (reglas, mapa, comandos, skills); se mantiene viva
+CLAUDE.md                 guía para Claude (reglas, mapa, comandos); se mantiene viva
 README.md                 presentación del módulo
 module.json, package.json
 scripts/                  constants.mjs (MODULE_ID, t(), log()) y main.mjs (init/ready)
@@ -136,7 +136,7 @@ docs/                     foundry-v13, decisiones, estilo, futuras-integraciones
                           (+ aventura, glosario, progreso, shadowdark o sistema según las capas)
 fuentes/notion/           copia de Notion (capa aventura; versionada)
 fuentes/mapas/            .dd2vtt, imágenes, escenas exportadas (fuera de git)
-tools/                    link, plataforma, packs, check-json, nuevo-id, extraer_texto_pdf.py, requirements.txt
+tools/                    link, plataforma, packs, check-json, check-babele, nuevo-id, extraer_texto_pdf.py, requirements.txt
 tools/mapas/              escena.mjs, dd2vtt.mjs, lib.mjs, detectar_muros.py, vista.py (capa aventura)
 .claude/                  settings.json (permisos), skills/, agents/
 referencia/<nombre>/      enlaces a ../_referencia/<nombre> (fuera de git)
@@ -217,13 +217,14 @@ Agente `revisor-js-foundry`: revisión de JS (async, errores, XSS, permisos, API
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm run verify` | `lint` + `format:check` + `check:json` |
+| `npm run verify` | `lint` + `format:check` + `check:json` + `check:babele` |
+| `npm run check:babele` | Traducciones de Babele en `lang/babele/<idioma>/`: una entrada por documento de `src/packs` (clave `_id`), sin claves sobrantes y con los mismos `@UUID` y `[[…]]` que el original. Guía en `docs/babele.md` |
 | `npm run check:json` | JSON válido, idiomas (y mismas claves en es/en), claves i18n usadas, rutas del manifiesto y **todas las referencias**: `@UUID` de `lang` y de los compendios, destinos de teletransporte, `documentUuid` de tablas y `entryId`/`pageId`/`actorId` de notas y tokens |
 | `npm run packs:build` / `packs:extract` | YAML ↔ LevelDB (los Adventure se ensamblan desde un fichero por documento y se validan los `_id`) |
 | `npm run -s plataforma [-- --instalado]` | Foundry y sistema de `module.json` frente a lo instalado (regla 0) |
 | `npm run -s id -- 5` | IDs nuevos de Foundry |
 | `npm run link` / `unlink` | Junctions de desarrollo y referencias |
-| `python tools/extraer_texto_pdf.py <pdf> <txt>` | Texto de un PDF con `===== PAGE n =====` |
+| `python tools/extraer_texto_pdf.py <pdf> <txt> [--ocr] [--modo texto]` | Texto de un PDF con `===== PAGE n =====`; `--ocr` para PDF de solo imagen (Tesseract), `--modo texto` si salen palabras partidas o columnas mezcladas |
 | `python tools/extraer_recursos.py` | Imágenes de un PDF a `assets/aventura/` (aventura) |
 | `npm run -s escena -- …` | `info`, `nueva`, `dd2vtt`, `muros`, `muro añadir/tipo/borrar`, `token`, `nota [--tipo]`, `transicion`, `anillos`, `mover`, `borrar`, `sincronizar` (aventura) |
 | `npm run -s cobertura [-- --estricto]` | Inventario de `docs/progreso.md` frente al compendio: lo que falta, salas sin nota, escenas sin muros, marcas pendientes (aventura) |
@@ -294,6 +295,9 @@ unas 5.600 líneas de Python que necesitan `uv`; en su lugar, `/verificar` ejecu
 - **2026-12-05** · Publicado en GitHub como `jorgetyra/jt-foundry-module-boilerplate` (público; solo el propietario
   escribe y acepta PR). Commits con el email noreply de GitHub. Las skills adaptadas se publican con su
   `LICENCIA-ORIGINAL.txt` (MIT y CC BY-SA lo exigen); el material comercial sigue fuera de git.
+- **2026-12-05** · `main` protegida en GitHub, también para el propietario: todo cambio entra por PR (sin
+  aprobaciones obligatorias, para poder fusionar los propios), historial lineal, conversaciones resueltas, sin
+  force push ni borrado. Para trabajar: rama → `git push -u origin <rama>` → `gh pr create` → fusionar en GitHub.
 - **2026-11-26** · Núcleo genérico de Foundry v13 más capas opcionales (`shadowdark`, `aventura`, `en`).
 - **2026-11-26** · `npm run init` copia a una carpeta nueva en lugar de modificar el boilerplate.
 - **2026-11-26** · Skills de terceros copiadas, revisadas y adaptadas (no se instalan con `npx skills`).
@@ -325,6 +329,8 @@ unas 5.600 líneas de Python que necesitan `uv`; en su lugar, `/verificar` ejecu
 - **2026-11-27** · El anillo dinámico no recorta la imagen: `tools/mapas/tokens.py` genera `<retrato>-token.webp`
   circular (recorte por retrato en `config.json`, revisión con capturas) y `escena -- anillos` solo pone anillo a
   los actores que lo tienen.
+- **2026-12-09** · `CLAUDE.md` sin lista de skills ni comandos estándar (`lint`, `format`, `npm audit`): Claude ya
+  ve las skills y lee `package.json`; así se ahorra contexto en cada sesión.
 - **2026-11-27** · Auditoría de instrucciones: las skills adaptadas de superpowers (`verificar-antes-de-terminar`,
   `depuracion-sistematica`) mantienen sus reglas en tono normal, con el motivo, sin mayúsculas ni listas de
   excusas; la anidación máxima del código es de 3 niveles también en el revisor.

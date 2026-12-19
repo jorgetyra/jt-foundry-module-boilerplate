@@ -1,6 +1,6 @@
 ---
 name: procesar-manual
-description: Convierte un manual de reglas (PDF) en una referencia consultable en ../_referencia/<nombre>/: texto íntegro con páginas para hacer grep y apartados en Markdown, fieles al manual y con cada dato citado y verificado. Úsala cuando el usuario quiera añadir un manual, suplemento o bestiario de referencia, o ampliar o corregir uno existente.
+description: "Convierte un manual de reglas (PDF) en una referencia consultable en ../_referencia/<nombre>/: texto íntegro con páginas para hacer grep y apartados en Markdown, fieles al manual y con cada dato citado y verificado. Úsala cuando el usuario quiera añadir un manual, suplemento o bestiario de referencia, o ampliar o corregir uno existente."
 ---
 
 # Procesar un manual de referencia
@@ -16,7 +16,17 @@ fiabilidad: **todo dato del resumen sale del manual, lleva su página y se ha co
   reglas/00-indice.md               qué hay en cada apartado, fuentes, desfase de páginas, terminología
   reglas/NN-<tema>.md               un apartado por tema (30-80 líneas), con páginas
   reglas/VERIFICACION.md            qué se ha verificado, cuándo y contra qué
+  contenido/                        (opcional) el contenido de juego del manual por partes, para traducir compendios
 ```
+
+**`contenido/`** (cuando el manual se va a usar para traducir los compendios de un sistema o módulo, p. ej. con
+Babele): a diferencia de `reglas/` (resúmenes), lleva el **texto del manual tal cual**, por partes (clases, conjuros,
+equipo, bestiario, objetos mágicos, tablas…), con el nombre del documento del compendio entre paréntesis
+(`### Bola de fuego (Fireball) · p. 56`). Los pares se casan **por el contenido**, no por el nombre (CA/PG/NV en
+monstruos; círculo, duración y alcance en conjuros); lo que el manual no nombra se marca *(propuesta)*. Cierra con
+`99-correspondencia.md` y `.json` (nombre original → traducido por compendio) y su `00-indice.md` y `VERIFICACION.md`.
+Los scripts que generan las partes se guardan en `contenido/generador/` para poder regenerarlas. Guía de Babele en
+`docs/babele.md`.
 
 `<nombre>` en kebab-case (`shadowdark`, `cursed-scroll-3`, `dcc`…). Si el manual amplía una referencia que ya
 existe (un suplemento del mismo sistema), pregunta si va en la misma carpeta o en otra.
